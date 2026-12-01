@@ -27,6 +27,9 @@ function fontPreloadPlugin() {
 }
 
 export default defineConfig({
+  // H5 部署到子路径时用 H5_BASE 覆盖（如 chaihu.icu/zwlz/），默认根路径。
+  // 仅影响 H5；app/小程序构建忽略此字段。
+  base: '/zwlz/',
   plugins: [uni(), fontPreloadPlugin()],
   server: {
     host: '127.0.0.1',

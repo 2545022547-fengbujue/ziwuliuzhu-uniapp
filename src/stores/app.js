@@ -45,13 +45,6 @@ let supportsThemeSwitch = false
 supportsThemeSwitch = true
 // #endif
 
-// 测试钩子：vitest 环境无条件编译宏，supportsThemeSwitch 恒为 false，
-// activeUiStyle/activeTheme 会回退 classic/green；测试用它翻转以覆盖主题派生逻辑。
-// 生产代码不调用，默认值不受影响。
-export function __setSupportsThemeSwitchForTest(value) {
-  supportsThemeSwitch = value
-}
-
 function isKnownTheme(themeId) {
   return THEME_OPTIONS.some(t => t.id === themeId)
 }
@@ -92,8 +85,10 @@ export const useAppStore = defineStore('app', () => {
   // 新安装用户默认进入“青瓷天青”。Pinia 持久化会在已有设置存在时覆盖该初值，
   // 因此升级用户继续沿用自己的主题选择，不会被本次默认值调整强制切换。
   const theme = ref('green')
-  // 外观风格内部状态：classic 使用传统配色主题，其余使用独立视觉方案
-  const uiStyle = ref('classic')
+  // 外观风格内部状态：classic 使用传统配色主题，其余使用独立视觉方案。
+  // 2026-11-28 起新用户默认“水彩画风”（在线体验入口 chaihu.icu/zwlz/ 主打水彩）；
+  // 已有持久化设置仍会覆盖此初值，老用户主题选择不受影响。
+  const uiStyle = ref('watercolor')
 
   // === 真太阳时设置 ===
   const useTrueSolarTime = ref(false)

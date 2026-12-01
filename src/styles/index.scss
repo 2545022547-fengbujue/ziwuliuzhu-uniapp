@@ -281,3 +281,37 @@ text {
   transform: translateY(-30rpx);
   opacity: 0;
 }
+
+/* === H5 桌面适配（2026-11-28）===
+   本 App 按手机宽度设计，桌面浏览器全宽展示会把卡片/标签拉得很散。
+   宽屏时把页面主体与底部 tabbar 限宽居中，保持移动端观感。
+   用 #ifdef H5 隔离，App/小程序端不编译。 */
+/* #ifdef H5 */
+@media (min-width: 600px) {
+  html, body {
+    background: #eef1f0;
+  }
+  uni-app, uni-page, uni-page-wrapper, uni-placeholder {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    background: #fff;
+  }
+  /* fixed 元素居中不用 transform（会干扰子元素 .navbar-title 的绝对定位导致标题竖排），
+     改用 calc 算出固定 left 值 */
+  uni-tabbar, .uni-tabbar, .navbar {
+    width: 480px !important;
+    max-width: 480px !important;
+    left: calc(50% - 240px) !important;
+    right: auto !important;
+    transform: none !important;
+  }
+  /* 穴位详情弹窗：基线 .popup 用 width:92%（按全屏视口算），宽屏下会被拉到近千像素，
+     信息卡片横向摊得很扁。限宽到与主体一致的 480px，保持移动端观感。
+     overlay 是 fixed 全屏 flex 居中，popup 自身无需改定位，限宽后自动居中。 */
+  .popup {
+    width: 480px !important;
+    max-width: 480px !important;
+  }
+}
+/* #endif */
