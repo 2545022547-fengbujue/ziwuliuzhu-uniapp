@@ -15,6 +15,10 @@ import { watch } from 'vue'
 import { loadMiniProgramFonts } from '@/utils/font-loader.js'
 // #endif
 
+// #ifdef APP-PLUS
+import { promptUpdate } from '@/utils/updater.js'
+// #endif
+
 export default {
   onLaunch() {
     // #ifdef MP-WEIXIN
@@ -35,6 +39,17 @@ export default {
         chromeTimer = setTimeout(() => store.applyThemeChrome(), 50)
       }
     )
+    // #endif
+
+    // #ifdef APP-PLUS
+    // 启动检查更新：延迟 1.5s，避开首屏渲染；有新版才弹窗，无新版/网络失败静默跳过
+    setTimeout(() => {
+      try {
+        promptUpdate()
+      } catch (e) {
+        console.error('[App] 检查更新失败:', e)
+      }
+    }, 1500)
     // #endif
   },
   onShow() {

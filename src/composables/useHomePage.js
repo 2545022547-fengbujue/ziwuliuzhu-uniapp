@@ -59,7 +59,10 @@ export function useHomePage() {
     const day = String(d.getDate()).padStart(2, '0')
     const h = String(d.getHours()).padStart(2, '0')
     const min = String(d.getMinutes()).padStart(2, '0')
-    return `${y}年${m}月${day}日 ${h}:${min}`
+    // 开启真太阳时时，时间已按经度+时差方程校正，与北京时间存在偏差；
+    // 明确标注来源，避免用户误以为显示不准。
+    const suffix = store.useTrueSolarTime ? '（真太阳时）' : ''
+    return `${y}年${m}月${day}日 ${h}:${min}${suffix}`
   })
 
   // === 手动模式状态 ===

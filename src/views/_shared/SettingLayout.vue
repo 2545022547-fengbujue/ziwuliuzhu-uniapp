@@ -56,7 +56,10 @@
         </view>
 
         <!-- #ifndef MP-WEIXIN -->
-        <!-- ========== 外观风格统一切换（微信小程序端不需要切换外观风格，隐藏整块） ========== -->
+        <!-- #ifndef H5 -->
+        <!-- ========== 外观风格统一切换（微信小程序端不需要切换外观风格，隐藏整块） ==========
+             2026-11-29：在线体验（H5）暂时隐藏外观风格切换，保持默认水彩画风展示，
+             App/小程序端不受影响。 -->
         <view class="setting-card">
           <view class="card-title">
             <slot name="icon-style"></slot>
@@ -124,6 +127,7 @@
             </view>
           </view>
         </view>
+        <!-- #endif -->
         <!-- #endif -->
 
         <!-- ========== 特殊取穴（原纳甲法设置） ========== -->
@@ -277,6 +281,9 @@
               <text class="logo-icon">☯</text>
               <text class="app-name">子午流注取穴</text>
               <text class="app-version">v{{ setting.version }}</text>
+              <!-- #ifdef APP-PLUS -->
+              <text class="check-update-btn" @tap="onCheckUpdate">检查更新</text>
+              <!-- #endif -->
             </view>
             <!-- 应用简介 -->
             <view class="desc-card">
@@ -311,6 +318,16 @@ import CityPicker from '@/components/CityPicker.vue'
 import ThemeTransitionOverlay from '@/components/ThemeTransitionOverlay.vue'
 // #endif
 import ThemeSwitch from '@/views/_shared/ThemeSwitch.vue'
+// #ifdef APP-PLUS
+import { promptUpdateManual } from '@/utils/updater.js'
+// #endif
+
+// 关于弹窗「检查更新」：仅 App 端可用
+function onCheckUpdate() {
+  // #ifdef APP-PLUS
+  promptUpdateManual()
+  // #endif
+}
 
 // 壳层注入的共享业务状态与方法（契约见 useSettingPage.js）
 const setting = useSetting()
@@ -329,6 +346,16 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 @use '@/views/_shared/setting-base.scss' as *;
+
+// 关于弹窗「检查更新」按钮（App 端专属）
+.check-update-btn {
+  margin-top: 20rpx;
+  padding: 8rpx 28rpx;
+  font-size: 24rpx;
+  color: var(--theme-primary, #4a6fa5);
+  border: 1rpx solid var(--theme-primary, #4a6fa5);
+  border-radius: 999rpx;
+}
 
 // 图标插槽内容由主题薄壳页编译，节点无本组件 data-v，普通 scoped 规则不命中；
 // 必须用 :deep()（父节点带 data-v、目标不加）才能命中插槽内的 .card-icon-svg/.svg-icon。
